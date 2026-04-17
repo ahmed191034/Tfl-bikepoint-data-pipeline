@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/sample/.gitkeep
+.ipynb_checkpoints/
+venv/
+.venv/
+*.duckdb
