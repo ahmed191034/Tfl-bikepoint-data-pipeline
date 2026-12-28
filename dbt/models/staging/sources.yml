@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: raw
+    schema: main
+    tables:
+      - name: bikepoint_history
+        description: One row per station per snapshot, loaded by src/storage/load_duckdb.py
