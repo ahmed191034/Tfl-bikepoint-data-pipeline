@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: stg_bikepoint
+    description: Typed snapshot data, one row per station per snapshot
+    columns:
+      - name: station_id
+        data_tests: [not_null]
+      - name: snapshot_at
+        data_tests: [not_null]
+      - name: is_empty
+        description: No bikes available to hire
+      - name: is_full
+        description: No empty dock available to return a bike
+  - name: dim_station
+    description: One row per station
+    columns:
+      - name: station_id
+        data_tests: [unique, not_null]
+  - name: fct_station_daily
+    description: Daily availability metrics per station
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_station')
+                field: station_id
+      - name: empty_rate
+        description: Share of the day's snapshots with no bikes (0 to 1)
+      - name: full_rate
+        description: Share of the day's snapshots with no empty docks (0 to 1)
